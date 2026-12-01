@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>CargoFlow · Intelligent Job Import</title> 
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./animations.css">
+  <!-- Vendor libraries are loaded locally from the project root. -->
+  <script src="./jquery.min.js"></script>
+  <script src="./lucide.min.js"></script>
+  <script src="./xlsx.full.min.js"></script>
+  <script src="./sweetalert2.all.min.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="./index.html"><span class="brand-mark"><i class="icon icon-box"></i></span><span><b>CargoFlow</b><small>FREIGHT OPERATIONS</small></span></a>
+    <div class="workspace"><span class="workspace-dot"></span><span><b>Operations Workspace</b><small>Local environment</small></span><i class="icon icon-chevron-down"></i></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><i class="icon icon-layout"></i>Overview</button>
+      <button class="nav-item" data-view="import"><i class="icon icon-file-up"></i>Excel import <span class="nav-count" id="navImportCount">0</span></button>
+      <button class="nav-item" data-view="preview"><i class="icon icon-table"></i>Data preview</button>
+      <button class="nav-item" data-view="masters"><i class="icon icon-database"></i>Master center</button>
+      <button class="nav-item" data-view="bookings"><i class="icon icon-ship"></i>Booking groups</button>
+      <button class="nav-item" data-view="results"><i class="icon icon-activity"></i>Import history</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon"><i class="icon icon-life-buoy"></i></div><b>Need a hand?</b><p>Review the import guide and supported Excel format.</p><button class="text-button" id="guideBtn">View import guide <i class="icon icon-arrow-up-right"></i></button></div>
+      <div class="profile"><div class="avatar">CF</div><span><b>Workspace Admin</b><small>Static demo environment</small></span><i class="icon icon-more-horizontal"></i></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu"><i class="icon icon-menu"></i></button><div class="breadcrumb">Workspace <i class="icon icon-chevron-right"></i> <b id="crumb">Overview</b></div><div class="top-actions"><span class="env-pill"><span></span> Browser workspace</span><button class="icon-button" id="themeToggle" title="Toggle theme"><i class="icon icon-sun"></i></button><button class="icon-button" id="resetBtn" title="Reset local workspace"><i class="icon icon-refresh"></i></button><div class="top-avatar">CF</div></div></header>
+    <div class="content">
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><div class="eyebrow"><span class="pulse"></span> FREIGHT FORWARDING WORKSPACE</div><h1>Good work starts with <span class="gradient-text">clear visibility.</span></h1><p>Transform shipment spreadsheets into structured bookings and jobs.</p></div><button class="btn btn-primary" data-go="import"><i class="icon icon-plus"></i> Start new import</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total imports</span><span class="stat-icon blue"><i class="icon icon-files"></i></span></div><strong id="statImports">0</strong><small><span class="muted">Across this browser</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Jobs processed</span><span class="stat-icon violet"><i class="icon icon-layers"></i></span></div><strong id="statJobs">0</strong><small><span class="positive">●</span> <span class="muted">Imported job rows</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Booking groups</span><span class="stat-icon cyan"><i class="icon icon-ship"></i></span></div><strong id="statBookings">0</strong><small><span class="muted">Unique MBL groups</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Masters available</span><span class="stat-icon green"><i class="icon icon-database"></i></span></div><strong id="statMasters">0</strong><small><span class="muted">Across master categories</span></small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel pipeline-panel"><div class="panel-head"><div><h2>Import pipeline</h2><p>From spreadsheet to booking structure</p></div><span class="live-tag"><span></span> READY</span></div>
+            <div class="pipeline">
+              <div class="pipe-step"><div class="pipe-icon"><i class="icon icon-file-spreadsheet"></i></div><b>Upload</b><small>Excel file</small></div><div class="pipe-line"></div>
+              <div class="pipe-step"><div class="pipe-icon"><i class="icon icon-scan-search"></i></div><b>Validate</b><small>Headers & rows</small></div><div class="pipe-line"></div>
+              <div class="pipe-step"><div class="pipe-icon"><i class="icon icon-database"></i></div><b>Resolve</b><small>Master records</small></div><div class="pipe-line"></div>
+              <div class="pipe-step"><div class="pipe-icon"><i class="icon icon-network"></i></div><b>Group</b><small>By MBL ID</small></div><div class="pipe-line"></div>
+              <div class="pipe-step"><div class="pipe-icon"><i class="icon icon-check-circle"></i></div><b>Complete</b><small>Bookings & jobs</small></div>
+            </div>
+            <div class="pipeline-foot"><span><i class="icon icon-shield-check"></i> Local processing · Your workbook stays in this browser</span><button class="text-button" data-go="import">Run pipeline <i class="icon icon-arrow-right"></i></button></div>
+          </article>
+          <article class="panel quick-panel"><div class="panel-head"><div><h2>Quick start</h2><p>Get your first import moving</p></div><span class="sparkle">✦</span></div>
+            <div class="quick-drop"><div class="upload-orb"><i class="icon icon-upload-cloud"></i></div><b>Have a job sheet ready?</b><p>Import an Excel workbook and CargoFlow will inspect the <b>Job Details</b> worksheet.</p><button class="btn btn-primary btn-sm" data-go="import">Upload workbook <i class="icon icon-arrow-right"></i></button></div>
+          </article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Your latest import sessions</p></div><button class="text-button" data-go="results">View history <i class="icon icon-arrow-right"></i></button></div><div id="recentActivity" class="empty-inline"><i class="icon icon-clock"></i><span>No imports yet. Your activity will appear here.</span></div></article>
+      </section>
+      <section class="view" id="view-import">
+        <div class="page-heading"><div><div class="eyebrow">DATA INGESTION / 01</div><h1>Import <span class="gradient-text">job data.</span></h1><p>Upload your forwarding job workbook. We'll inspect headers, validate rows and identify master records.</p></div><span class="step-chip">STEP 01 <b>·</b> EXCEL UPLOAD</span></div>
+        <div class="import-layout">
+          <div class="panel upload-panel">
+            <div class="section-kicker">WORKBOOK SOURCE</div>
+            <div class="dropzone" id="dropzone"><input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv" hidden><div class="upload-graphic"><i class="icon icon-file-up"></i><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div><h2>Drop your Excel workbook here</h2><p>or <button class="inline-link" id="browseBtn">browse files</button> from your device</p><div class="file-types"><span><i class="icon icon-file-spreadsheet"></i> XLSX</span><span><i class="icon icon-file-spreadsheet"></i> XLS</span><span><i class="icon icon-file-text"></i> CSV</span><span>MAX 20 MB</span></div></div>
+            <div id="fileMeta" class="file-meta hidden"></div>
+            <div class="notice"><i class="icon icon-lock-keyhole"></i><span><b>Private by design</b><small>Workbook parsing happens in your browser. Files are not uploaded to a server.</small></span></div>
+          </div>
+          <div class="panel format-panel"><div class="section-kicker">EXPECTED WORKSHEET</div><div class="sheet-preview"><div class="sheet-title"><span class="sheet-tab-icon"><i class="icon icon-table"></i></span><span><b>Job Details</b><small>Required worksheet name</small></span><span class="required-tag">REQUIRED</span></div><div class="sheet-grid"><div>MBL ID</div><div>MBL No</div><div>HBL No</div><div>POL</div><div>POD</div><div>Vessel</div><div class="faded">...</div><div class="faded">...</div><div class="faded">...</div><div class="faded">...</div><div class="faded">...</div><div class="faded">...</div></div></div><h3>How header mapping works</h3><ul class="feature-list"><li><i class="icon icon-check"></i> Column order does not matter.</li><li><i class="icon icon-check"></i> Headers are matched by name and aliases.</li><li><i class="icon icon-check"></i> Extra columns are safely ignored.</li><li><i class="icon icon-check"></i> Missing required headers are reported.</li></ul><button class="text-button" id="downloadTemplate"><i class="icon icon-download"></i> Download sample template</button></div>
+        </div>
+        <div class="bottom-actions"><span class="muted"><i class="icon icon-info"></i> Required: Job Details worksheet, MBL ID and unique Job No.</span><button class="btn btn-primary" id="processFileBtn" disabled>Inspect workbook <i class="icon icon-arrow-right"></i></button></div>
+      </section>
+      <section class="view" id="view-preview">
+        <div class="page-heading"><div><div class="eyebrow">DATA QUALITY / 02</div><h1>Review your <span class="gradient-text">job data.</span></h1><p>Inspect mapped columns, row-level checks and master references before creating bookings.</p></div><button class="btn btn-secondary" data-go="import"><i class="icon icon-upload"></i> Replace file</button></div>
+        <div class="metric-strip" id="previewMetrics"><div><small>Rows detected</small><b>0</b></div><div><small>Valid rows</small><b class="positive">0</b></div><div><small>Rows with issues</small><b class="negative">0</b></div><div><small>MBL groups</small><b>0</b></div></div>
+        <div class="chip-row" id="mappingInfo"></div>
+        <div class="panel"><div class="panel-head wrap-head"><div><h2>Job Details worksheet</h2><p id="previewSub">Upload a workbook to see the parsed rows.</p></div><div class="table-actions"><input id="rowSearch" class="search-input" placeholder="Search jobs..."><select id="rowFilter" class="select"><option value="all">All rows</option><option value="valid">Valid rows</option><option value="issues">Rows with issues</option></select></div></div><div class="table-wrap"><table class="data-table"><thead id="previewHead"><tr><th>ROW</th><th>JOB NO</th><th>MBL ID</th><th>MBL NO</th><th>HBL NO</th><th>POL</th><th>POD</th><th>STATUS</th></tr></thead><tbody id="previewBody"><tr><td colspan="8" class="table-empty">No workbook data loaded.</td></tr></tbody></table></div><div class="table-foot"><span id="rowCount">0 records</span><span>Showing imported worksheet rows</span></div></div>
+        <div class="bottom-actions"><span class="muted" id="previewHint">Resolve data issues before continuing.</span><button class="btn btn-primary" id="toMastersBtn" disabled>Identify masters <i class="icon icon-arrow-right"></i></button></div>
+      </section>
+      <section class="view" id="view-masters">
+        <div class="page-heading"><div><div class="eyebrow">MASTER RESOLUTION / 03</div><h1>Resolve your <span class="gradient-text">master data.</span></h1><p>Compare imported values with your local master library and create missing records.</p></div><span class="step-chip" id="masterStatusChip">MASTER CHECK</span></div>
+        <div class="master-summary" id="masterSummary"></div>
+        <div class="master-toolbar"><div class="tabs" id="masterTabs"><button class="tab active" data-master-filter="all">All categories</button><button class="tab" data-master-filter="missing">Missing</button><button class="tab" data-master-filter="existing">Existing</button></div><input id="masterSearch" class="search-input" placeholder="Search master values..."></div>
+        <div class="master-grid" id="masterGrid"><div class="panel empty-state">Import a workbook to identify master records.</div></div>
+        <div class="bottom-actions"><span class="muted" id="masterHint">Create or confirm all required master values.</span><button class="btn btn-primary" id="toBookingsBtn" disabled>Continue to booking groups <i class="icon icon-arrow-right"></i></button></div>
+      </section>
+      <section class="view" id="view-bookings">
+        <div class="page-heading"><div><div class="eyebrow">BOOKING STRUCTURE / 04</div><h1>Group by <span class="gradient-text">master bill.</span></h1><p>Each unique MBL ID becomes one booking group. Every Excel row remains an individual job.</p></div><span class="step-chip">MBL-BASED GROUPING</span></div>
+        <div class="booking-summary" id="bookingSummary"></div>
+        <div class="booking-list" id="bookingList"><div class="panel empty-state">No booking groups available yet.</div></div>
+        <div class="bottom-actions"><span class="muted">Review the MBL-to-job relationships before generating records.</span><button class="btn btn-primary" id="createBookingsBtn" disabled><i class="icon icon-sparkles"></i> Generate bookings & jobs</button></div>
+      </section>
+      <section class="view" id="view-results">
+        <div class="page-heading"><div><div class="eyebrow">EXECUTION REPORT / 05</div><h1>Import <span class="gradient-text">history.</span></h1><p>Track completed import sessions and export the results for your records.</p></div><div class="head-btns"><button class="btn btn-secondary" id="backupBtn"><i class="icon icon-save"></i> Backup</button><button class="btn btn-secondary" id="restoreBtn"><i class="icon icon-upload"></i> Restore</button><input type="file" id="restoreInput" accept=".json" hidden><button class="btn btn-secondary" id="exportHistoryBtn"><i class="icon icon-download"></i> Export history</button></div></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Completed sessions</span><span class="stat-icon green"><i class="icon icon-check-check"></i></span></div><strong id="historySessions">0</strong></article><article class="stat-card"><div class="stat-top"><span>Bookings created</span><span class="stat-icon cyan"><i class="icon icon-ship"></i></span></div><strong id="historyBookings">0</strong></article><article class="stat-card"><div class="stat-top"><span>Jobs created</span><span class="stat-icon violet"><i class="icon icon-layers"></i></span></div><strong id="historyJobs">0</strong></article></div>
+        <div class="panel"><div class="panel-head"><div><h2>Execution sessions</h2><p>Completed imports stored in this browser</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>SESSION</th><th>WORKBOOK</th><th>COMPLETED</th><th>BOOKINGS</th><th>JOBS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="table-empty">No completed imports yet.</td></tr></tbody></table></div></div>
+      </section>
+    </div>
+    <footer class="footer"><span>© 2026 CargoFlow Workspace</span><span><i class="icon icon-shield-check"></i> Client-side processing <b>·</b> Static edition</span></footer>
+  </main>
+</div>
+<div class="toast-region" id="toastRegion"></div>
+<div class="modal-backdrop hidden" id="masterModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">MASTER RECORD</span><h2 id="modalTitle">Create master</h2></div><button class="icon-button" id="closeModal"><i class="icon icon-x"></i></button></div><form id="masterForm"><input type="hidden" id="modalCategory"><input type="hidden" id="modalValue"><label>Master value<input id="modalName" required></label><label>Code / short name <input id="modalCode" placeholder="Optional"></label><label>Additional description <textarea id="modalDescription" rows="2" placeholder="Optional notes"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save master record</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="guideModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">IMPORT SPECIFICATION</span><h2>Workbook requirements</h2></div><button class="icon-button close-guide"><i class="icon icon-x"></i></button></div><div class="guide-content"><p>Use a worksheet named exactly <b>Job Details</b>. Header matching is case-insensitive and ignores spaces, underscores and punctuation.</p><h3>Core job columns</h3><p><b>Required:</b> Job No, MBL ID, MBL No. Each data row represents one job. Multiple rows with the same MBL ID are grouped into one booking.</p><h3>Supported fields</h3><p>HBL ID, HBL No, POL, POD, FPD, Booking Till, Vessel, Shipper, Consignee, Carrier, Sending Agent, Receiving Agent, Container Type, Container No, ETD, ETA, Packages, Gross Weight, Volume, Commodity, Remarks.</p><p class="callout"><i class="icon icon-info"></i> For this static edition, master records and generated bookings are stored only in this browser. Use export tools to save your data.</p></div></div></div>
+</body></html>

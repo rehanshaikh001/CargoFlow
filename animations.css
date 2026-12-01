@@ -1,0 +1,62 @@
+/* CargoFlow motion system — subtle, purposeful motion with reduced-motion support */
+:root{--motion-fast:160ms;--motion-base:260ms;--motion-slow:520ms;--ease-out:cubic-bezier(.2,.75,.25,1);--ease-spring:cubic-bezier(.2,1.35,.35,1)}
+html{scroll-behavior:smooth}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 12%,rgba(54,126,255,.075),transparent 34%),radial-gradient(ellipse at 83% 72%,rgba(144,102,255,.055),transparent 32%);animation:ambient-drift 24s ease-in-out infinite alternate}
+@keyframes ambient-drift{0%{transform:translate3d(-1.5%,0,0) rotate(0deg)}100%{transform:translate3d(1.5%,1%,0) rotate(2deg)}}
+.view.active{animation:view-enter .48s var(--ease-out) both}
+@keyframes view-enter{0%{opacity:0;transform:translateY(13px);filter:blur(3px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.page-heading .eyebrow{animation:rise-in .55s .04s both}
+.page-heading h1{animation:rise-in .55s .09s both}
+.page-heading p{animation:rise-in .55s .14s both}
+.page-heading>.btn,.page-heading>.step-chip{animation:rise-in .55s .18s both}
+@keyframes rise-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.stat-card{animation:card-enter .55s var(--ease-out) both}
+.stats-grid .stat-card:nth-child(2){animation-delay:.06s}.stats-grid .stat-card:nth-child(3){animation-delay:.12s}.stats-grid .stat-card:nth-child(4){animation-delay:.18s}
+@keyframes card-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stat-card strong{transition:color .25s,letter-spacing .25s}
+.stat-card:hover strong{color:var(--blue);letter-spacing:-.6px}
+.panel{transition:border-color var(--motion-base),box-shadow var(--motion-base),transform var(--motion-base)}
+.pipeline-panel:hover,.quick-panel:hover{border-color:#639aff38;box-shadow:0 20px 65px rgba(45,111,220,.09)}
+.pipe-step .pipe-icon{position:relative;overflow:hidden}
+.pipe-step .pipe-icon:after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.13),transparent 65%);transform:translateX(-100%) rotate(15deg);transition:transform .65s}
+.pipe-step:hover .pipe-icon:after{transform:translateX(100%) rotate(15deg)}
+.pipe-line{position:relative;overflow:hidden}
+.pipe-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#8bb5ff,transparent);transform:translateX(-110%);animation:flow-line 3.8s ease-in-out infinite}
+@keyframes flow-line{0%,22%{transform:translateX(-110%)}68%,100%{transform:translateX(110%)}}
+.upload-orb,.upload-graphic{will-change:transform}
+.upload-graphic{animation:upload-float 4s ease-in-out infinite}
+@keyframes upload-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.dropzone{position:relative;overflow:hidden}
+.dropzone:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(105,157,255,.075),transparent 78%);transform:translateX(-120%);transition:transform .8s}
+.dropzone:hover:before,.dropzone.dragover:before{transform:translateX(120%)}
+.dropzone.dragover{animation:drop-pulse 1s ease-in-out infinite alternate}
+@keyframes drop-pulse{to{box-shadow:0 0 0 5px rgba(83,145,255,.09),inset 0 0 35px rgba(83,145,255,.06)}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:-80%;left:-35%;width:25%;height:260%;background:rgba(255,255,255,.16);transform:rotate(25deg) translateX(-250%);transition:transform .65s}
+.btn:hover:after{transform:rotate(25deg) translateX(900%)}
+.icon-button .icon{transition:transform .25s var(--ease-spring)}
+.icon-button:hover .icon{transform:rotate(-8deg) scale(1.08)}
+.nav-item{position:relative;overflow:hidden}
+.nav-item:after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:#70a5ff;transform:scaleY(0);transition:transform .2s}
+.nav-item.active:after{transform:scaleY(1)}
+.master-card,.booking-card{animation:card-enter .38s var(--ease-out) both}
+.master-card:nth-child(2n),.booking-card:nth-child(2n){animation-delay:.05s}
+.master-value{transition:transform .18s,border-color .18s,background .18s}
+.master-value:hover{transform:translateY(-2px);border-color:#619aff65}
+.master-value.pending .dot{animation:dot-pulse 1.7s ease-in-out infinite}
+@keyframes dot-pulse{50%{box-shadow:0 0 0 4px rgba(244,184,90,.13)}}
+.data-table tbody tr{animation:row-enter .25s ease both}
+@keyframes row-enter{from{opacity:0;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}
+.status{transition:transform .18s}.status:hover{transform:translateY(-1px)}
+.modal{animation:modal-enter .28s var(--ease-spring) both}
+@keyframes modal-enter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-backdrop{animation:backdrop-in .2s ease both}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+.toast{animation:toast-enter .3s var(--ease-spring) both}
+@keyframes toast-enter{from{opacity:0;transform:translateX(15px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+.icon-loader-circle{animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row-issue{font-size:8px;color:var(--red);white-space:normal;max-width:240px;margin-top:4px;line-height:1.4}
+.activity-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:10px}
+.activity-row:last-child{border-bottom:0}.activity-row b{color:var(--text);overflow:hidden;text-overflow:ellipsis}.activity-row span,.activity-row small{color:var(--muted)}.activity-row small{grid-column:1/-1;font-size:9px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
